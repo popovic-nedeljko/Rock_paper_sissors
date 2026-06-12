@@ -1,0 +1,123 @@
+// ─── google fonts ──────────────────────────────────────────────────────────────
+// Loaded via index.html <link>
+
+// ─── css custom properties ─────────────────────────────────────────────────────
+:root {
+  --c-you:      #00e5ff;
+  --c-cpu:      #ff2d95;
+  --c-win:      #4ade80;
+  --c-lose:     #ff5577;
+  --c-draw:     #facc15;
+  --c-rock:     #00e5ff;
+  --c-paper:    #facc15;
+  --c-scissors: #ff2d95;
+  --c-bg:       #07051a;
+
+  --font-display: 'Audiowide', cursive;
+  --font-title:   'Russo One', sans-serif;
+  --font-body:    'Inter', sans-serif;
+}
+
+// ─── reset ─────────────────────────────────────────────────────────────────────
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #040310;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+// game view wrapper (used in App.jsx)
+.game-view {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+
+  & > * {
+    width: 100%;
+    max-width: 760px;
+  }
+}
+
+// ─── keyframes ─────────────────────────────────────────────────────────────────
+// Defined globally so CSS-module components can reference them by name.
+
+@keyframes rps-pulse {
+  from { transform: scale(1.1); }
+  to   { transform: scale(1.15); }
+}
+
+@keyframes rps-drop {
+  from { transform: translateY(-10px) scale(0); opacity: 0; }
+  to   { transform: translateY(0) scale(1);     opacity: 1; }
+}
+
+@keyframes rps-pop-in {
+  0%   { transform: scale(0);   opacity: 0; }
+  60%  { transform: scale(1.2); }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+@keyframes rps-thinking {
+  0%,100% { transform: scale(1) rotate(0deg); }
+  25%     { transform: scale(1.15) rotate(-15deg); }
+  75%     { transform: scale(1.15) rotate(15deg); }
+}
+
+@keyframes rps-shake {
+  0%,100% { transform: translateX(0) scale(0.85); }
+  25%     { transform: translateX(-6px) scale(0.85); }
+  75%     { transform: translateX(6px) scale(0.85); }
+}
+
+@keyframes rps-float {
+  from { transform: translateY(0) rotate(-3deg); }
+  to   { transform: translateY(-12px) rotate(3deg); }
+}
+
+@keyframes rps-flicker {
+  0%, 95%, 100% { opacity: 1; }
+  96%           { opacity: 0.7; }
+  97%           { opacity: 1; }
+  98%           { opacity: 0.5; }
+}
+
+@keyframes rps-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes rps-orb-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(60px, -80px) scale(1.15); }
+  66%      { transform: translate(-40px, 40px) scale(0.9); }
+}
+
+@keyframes rps-orb-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(-70px, 50px) scale(0.85); }
+  66%      { transform: translate(50px, -60px) scale(1.2); }
+}
+
+@keyframes rps-card-glow {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 0.8; }
+}
+
+@keyframes rps-badge-pulse {
+  0%, 100% { box-shadow: 0 0 8px currentColor; }
+  50%      { box-shadow: 0 0 20px currentColor; }
+}
