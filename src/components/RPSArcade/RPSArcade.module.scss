@@ -6,12 +6,21 @@
     radial-gradient(ellipse at top,    #1a0a3e 0%, transparent 50%),
     radial-gradient(ellipse at bottom, #3e0a2a 0%, transparent 50%),
     linear-gradient(180deg, #07051a 0%, #0d0820 100%);
-  border-radius: 24px;
+  border-radius: 16px;
   overflow: hidden;
   position: relative;
   user-select: none;
   color: #fff;
-  min-height: 640px;
+  width: 100%;
+  min-height: auto;
+
+  @media (min-width: 480px) {
+    border-radius: 24px;
+  }
+
+  @media (min-width: 768px) {
+    min-height: 640px;
+  }
 
   // neon grid floor
   &::before {
@@ -41,57 +50,42 @@
   }
 }
 
-// ── back button ───────────────────────────────────────────────────────────────
-
-.backBtn {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 10;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
-  cursor: pointer;
-  transition: all 0.2s;
-  font-family: var(--font-body);
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.1);
-    color: rgba(255, 255, 255, 0.8);
-    border-color: rgba(255, 255, 255, 0.2);
-  }
-}
-
 // ── result pill ────────────────────────────────────────────────────────────────
 
 .resultZone {
   position: relative;
   z-index: 2;
   text-align: center;
-  margin: 14px 24px 4px;
-  min-height: 48px;
+  margin: 10px 12px 4px;
+  min-height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
+
+  @media (min-width: 480px) {
+    margin: 14px 24px 4px;
+    min-height: 48px;
+  }
 }
 
 .pill {
   font-family: var(--font-title);
-  font-size: 16px;
-  letter-spacing: 3px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  padding: 8px 24px;
+  padding: 6px 16px;
   border-radius: 24px;
   border: 1px solid;
   background: rgba(0, 0, 0, 0.4);
   backdrop-filter: blur(10px);
   transition: all 0.3s;
+  white-space: nowrap;
+
+  @media (min-width: 480px) {
+    font-size: 16px;
+    letter-spacing: 3px;
+    padding: 8px 24px;
+  }
 }
 
 .idle { color: rgba(255, 255, 255, 0.3); border-color: rgba(255, 255, 255, 0.1); }

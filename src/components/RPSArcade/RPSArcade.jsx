@@ -20,13 +20,11 @@ export default function RPSArcade({ onBack }) {
 
   return (
     <div className={s.arc}>
-      {onBack && (
-        <button className={s.backBtn} onClick={onBack}>← Back</button>
-      )}
       <Header
         totalWins={totalWins}
         totalDraws={totalDraws}
         totalLosses={totalLosses}
+        onBack={onBack}
       />
 
       <ScoreRail

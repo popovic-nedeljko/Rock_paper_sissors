@@ -1,15 +1,11 @@
 import s from './Header.module.scss'
 
-export default function Header({ totalWins, totalDraws, totalLosses }) {
+export default function Header({ totalWins, totalDraws, totalLosses, onBack }) {
   return (
     <header className={s.head}>
-      <div className={s.brand}>
-        <div className={s.brandLogo}>⚡</div>
-        <div className={s.brandText}>
-          <div className={s.brandName}>RPS ARCADE</div>
-          <div className={s.brandSub}>Neon Edition · v2</div>
-        </div>
-      </div>
+      {onBack && (
+        <button className={s.backBtn} onClick={onBack}>← Back</button>
+      )}
 
       <div className={s.stats}>
         <Stat icon="🏆" value={totalWins}   label="Wins"   mod={s.statWin}  />

@@ -1,83 +1,99 @@
 .head {
   position: relative;
   z-index: 2;
-  padding: 22px 28px 14px;
+  padding: 14px 14px 10px;
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
+
+  @media (min-width: 480px) {
+    padding: 22px 28px 14px;
+  }
 }
 
-// ── brand ──────────────────────────────────────────────────────────────────────
+// ── back button ───────────────────────────────────────────────────────────────
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brandLogo {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #ff2d95 0%, #7d3aed 50%, #00e5ff 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  box-shadow: 0 0 24px rgba(255, 45, 149, 0.4), inset 0 0 12px rgba(255, 255, 255, 0.2);
-}
-
-.brandText { line-height: 1.1; }
-
-.brandName {
-  font-family: var(--font-display);
-  font-size: 18px;
-  letter-spacing: 3px;
-  background: linear-gradient(90deg, var(--c-you), var(--c-cpu));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.brandSub {
+.backBtn {
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 5px 10px;
   font-size: 9px;
-  letter-spacing: 4px;
-  color: rgba(255, 255, 255, 0.4);
   font-weight: 700;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+
+  @media (min-width: 480px) {
+    padding: 6px 12px;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
 }
 
 // ── stats ──────────────────────────────────────────────────────────────────────
 
 .stats {
   display: flex;
-  gap: 8px;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  @media (min-width: 480px) {
+    gap: 8px;
+  }
 }
 
 .stat {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
-  padding: 6px 12px;
+  padding: 5px 9px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   backdrop-filter: blur(10px);
+
+  @media (min-width: 480px) {
+    padding: 6px 12px;
+    gap: 8px;
+  }
 }
 
-.statIcon { font-size: 14px; }
+.statIcon { font-size: 12px; @media (min-width: 480px) { font-size: 14px; } }
 
 .statVal {
   font-family: var(--font-title);
-  font-size: 16px;
+  font-size: 14px;
+
+  @media (min-width: 480px) {
+    font-size: 16px;
+  }
 }
 
 .statLbl {
-  font-size: 9px;
-  letter-spacing: 2px;
+  font-size: 8px;
+  letter-spacing: 1.5px;
   color: rgba(255, 255, 255, 0.5);
   text-transform: uppercase;
   font-weight: 700;
+
+  @media (min-width: 480px) {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
 }
 
 .statWin  .statVal { color: var(--c-win);  text-shadow: 0 0 12px rgba(74,  222, 128, 0.6); }

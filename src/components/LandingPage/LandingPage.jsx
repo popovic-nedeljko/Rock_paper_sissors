@@ -41,10 +41,13 @@ const TICKER_ITEMS = [
 
 export default function LandingPage({ onPlayCPU }) {
   const [loginOpen, setLoginOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   const handleCard = (id) => {
     if (id === 'cpu') onPlayCPU()
   }
+
+  const closeMenu = () => setMenuOpen(false)
 
   return (
     <div className={s.page}>
@@ -59,27 +62,30 @@ export default function LandingPage({ onPlayCPU }) {
       <nav className={s.nav}>
         <div className={s.navLogo}>
           <div className={s.navLogoIcon}>⚡</div>
-          <div>
-            <div className={s.navLogoName}>RPS ARCADE</div>
-            <div className={s.navLogoSub}>Neon Edition · v2</div>
-          </div>
+          <div className={s.navLogoName}>RPS ARCADE</div>
         </div>
 
         <div className={s.navRight}>
-          <div className={s.navLinks}>
-            <a className={s.navLink} href="#modes">Modes</a>
-            <a className={s.navLink} href="#modes">Leaderboard</a>
+          <div className={`${s.navLinks} ${menuOpen ? s.navLinksOpen : ''}`}>
+            <a className={s.navLink} href="#modes" onClick={closeMenu}>Modes</a>
+            <a className={s.navLink} href="#modes" onClick={closeMenu}>Leaderboard</a>
           </div>
           <button className={s.loginBtn} onClick={() => setLoginOpen(true)}>
             <span>🔐</span> Login
+          </button>
+          <button
+            className={`${s.hamburger} ${menuOpen ? s.hamburgerOpen : ''}`}
+            onClick={() => setMenuOpen(o => !o)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
+          >
+            <span /><span /><span />
           </button>
         </div>
       </nav>
 
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
       <section className={s.hero}>
-        <div className={s.heroEyebrow}>⚡ Neon Edition · v2</div>
-
         <h1 className={s.heroTitle}>
           <span className={s.neonCyan}>Rock.</span>{' '}
           <span className={s.neonYellow}>Paper.</span>{' '}
